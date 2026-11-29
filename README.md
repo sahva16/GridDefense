@@ -89,7 +89,7 @@ GridDefense/
 ├── data/                         the datasets (see data/README.md)
 ├── results/                      result tables and figures saved by the notebook, MANIFEST.json
 ├── models/                       how to get the trained models (see models/README.md)
-└── console/                      the operator dashboard (FastAPI + React), demoed at Open Day — see console/README.md
+└── console/                      the operator dashboard (FastAPI + React) — see console/README.md
 ```
 
 ---
