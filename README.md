@@ -231,4 +231,9 @@ The external benchmark (notebook Section 17) uses **fdia-graph** by Benjamin Mye
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the authors.
+Copyright (c) 2026 Sahva Latheef, Almaha Ali Al-Kuwari, Elaf Abdulla,
+Sarah Mohammed Abdullah, and Tamader Faleh Al-Thani. All rights reserved.
+
+This project is shared publicly for reference and evaluation only. No part of it
+may be used, copied, modified, or distributed without the authors' prior written
+permission. See the LICENSE file for details.
