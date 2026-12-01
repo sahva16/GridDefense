@@ -53,7 +53,7 @@ Capstone project, College of Information Technology, Lusail University (Spring 2
 - **Physics layer**: active- and reactive-power mismatch...
 - **Fusion** weights and threshold, the AE threshold, the physics z...
 
-```
+
 ## Repository layout
 
 ```
