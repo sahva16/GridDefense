@@ -47,13 +47,11 @@ Capstone project, College of Information Technology, Lusail University (Spring 2
   <em>GridDefense detection and localisation pipeline (simulation only, IEEE 14-bus)</em>
 </p>
 
-- **Data.** PYPOWER solves an AC power flow for each snapshot, with every bus load scaled by its own random factor (0.8–1.2). Attacks change the measured voltage at 1–3 buses by 1–3 % (Additive and Coordinated also shift the angle, by at most 0.5°). Meter noise is added after the attack (0.002 p.u. on Vm, 0.115° on Va, 1 % on powers).
-- **Autoencoder** (56 → 40 → 24 → 24 → 24 → 40 → 56) is trained on **normal** training snapshots only; alarm when the reconstruction error exceeds the validation-normal mean + 2 SD.
-- **Random Forest** (500 trees) learns the attack type from the 56 raw measurements plus 48 physics features.
-- **Physics layer**: active- and reactive-power mismatch, and angle and voltage differences to neighbouring buses, each standardised on normal training data. A bus is flagged when at least 2 of the 4 checks exceed z = 3.5.
-- **Fusion** weights and threshold, the AE threshold, the physics z and the localiser threshold are all chosen on the **validation** split only.
-
----
+- **Data.** PYPOWER solves an AC power flow for each snapshot...
+- **Autoencoder** (56 → 40 → 24 → 24 → 24 → 40 → 56) is trained on **normal**...
+- **Random Forest** (500 trees) learns the attack type from the 56 raw measurements...
+- **Physics layer**: active- and reactive-power mismatch...
+- **Fusion** weights and threshold, the AE threshold, the physics z...
 
 ## Repository layout
 
