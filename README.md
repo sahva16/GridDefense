@@ -44,16 +44,33 @@ Capstone project, College of Information Technology, Lusail University (Spring 2
 
 ```mermaid
 flowchart LR
-    A[Snapshot<br/>Vm, Va, Pd, Qd<br/>at 14 buses] --> B[Physics features<br/>P_res, Q_res, LineFlow]
-    A --> AE[Autoencoder<br/>56 raw values]
-    A --> RF[Random Forest<br/>104 features]
-    B --> RF
-    B --> PH[Physics layer<br/>4 checks per bus,<br/>z &gt; 3.5, ≥ 2 agree]
-    AE --> F{Weighted fusion<br/>0.30·AE + 0.40·RF + 0.30·Physics<br/>≥ 0.40 ?}
-    RF --> F
-    PH --> F
-    F -- yes --> L[Localiser<br/>RF per bus, 172 features] --> R[Alarm report<br/>score, type, buses,<br/>physics checks fired]
-    F -- no --> N[No alarm]
+    S["Snapshot<br/>Vm, Va, Pd, Qd<br/>at 14 buses"]
+    PF["Physics features<br/>P_res, Q_res, LineFlow"]
+    PL["Physics layer<br/>4 checks per bus<br/>z &gt; 3.5, &ge; 2 agree"]
+    RF["Random Forest<br/>104 features"]
+    AE["Autoencoder<br/>56 raw values"]
+    F{"Weighted fusion<br/>0.30·AE + 0.40·RF + 0.30·Physics &ge; 0.40 ?"}
+    LOC["Localiser<br/>RF per bus, 172 features"]
+    AR["Alarm report<br/>score, type, buses,<br/>physics checks fired"]
+    NO["No alarm"]
+
+    S --> PF --> PL --> F
+    S --> RF --> F
+    S --> AE --> F
+    F -->|yes| LOC --> AR
+    F -->|no| NO
+
+    classDef input fill:#e9eef3,stroke:#3f5a73,color:#16202b;
+    classDef model fill:#f3efe6,stroke:#8a6d43,color:#241b10;
+    classDef decision fill:#eaf0e8,stroke:#4f6e47,color:#172114;
+    classDef alarm fill:#f5e7e7,stroke:#9c5050,color:#331a1a;
+    classDef quiet fill:#edf0f2,stroke:#7f8d99,color:#242b32;
+
+    class S input
+    class PF,PL,RF,AE model
+    class F decision
+    class LOC,AR alarm
+    class NO quiet
 ```
 
 - **Data.** PYPOWER solves an AC power flow for each snapshot, with every bus load scaled by its own random factor (0.8–1.2). Attacks change the measured voltage at 1–3 buses by 1–3 % (Additive and Coordinated also shift the angle, by at most 0.5°). Meter noise is added after the attack (0.002 p.u. on Vm, 0.115° on Va, 1 % on powers).
