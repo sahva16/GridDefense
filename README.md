@@ -9,7 +9,7 @@ GridDefense checks one measurement snapshot of the grid at a time and answers fo
 3. **Which buses were attacked?** A topology-aware Random Forest localiser, one model per bus.
 4. **Why was the alarm raised?** The alarm report lists the fusion score and its three parts, and which physics checks fired at which bus.
 
-Capstone project, College of Information Technology, Lusail University (2025/2026). All data is **simulated**; nothing was tested on a real grid or real PMU/SCADA equipment.
+Capstone project, College of Information Technology, Lusail University (Spring 2026 - Fall 2026). All data is **simulated**; nothing was tested on a real grid or real PMU/SCADA equipment.
 
 ---
 
