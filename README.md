@@ -60,7 +60,7 @@ Capstone project, College of Information Technology, Lusail University (Spring 2
 ```
 GridDefense/
 ├── notebook/
-│   └── GridDefense_Final(1).ipynb   ← the reference: every reported number comes from here (with outputs)
+│   └── GridDefense_Final(1).ipynb ← the reference: every reported number comes from here (with outputs)
 ├── src/griddefense/              ← the main pipeline (notebook Sections 1–10) as a Python package
 │   ├── config.py                 all experiment settings (seeds, sizes, noise, model settings)
 │   ├── grid.py                   IEEE 14-bus network and AC power flow
